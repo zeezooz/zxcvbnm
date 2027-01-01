@@ -54,6 +54,22 @@ void main() {
         ],
       ),
     );
+
+    for (final String separator in SeparatorMatcher.separators) {
+      final String password = 'a${separator}b${separator}c';
+      test(
+        "Matches the separator '$separator'.",
+        () => expect(
+          separatorMatcher.match(password),
+          <List<SeparatorMatchTest>>[
+            <SeparatorMatchTest>[
+              SeparatorMatchTest(password: password, start: 1, end: 2),
+              SeparatorMatchTest(password: password, start: 3, end: 4),
+            ],
+          ],
+        ),
+      );
+    }
   });
 
   group('SeparatorMatch guesses.', () {

@@ -24,7 +24,7 @@ class SeparatorMatcher extends BaseMatcher {
     if (mostUsedSeparators.isEmpty || mostUsedSeparators[0].value < 2) {
       return <List<SeparatorMatch>>[result];
     }
-    final String separator = mostUsedSeparators[0].key;
+    final String separator = RegExp.escape(mostUsedSeparators[0].key);
     final RegExp separatorRegExp =
         RegExp('([^$separator\n])($separator)(?!$separator)');
     for (final RegExpMatch match in separatorRegExp.allMatches(password)) {
